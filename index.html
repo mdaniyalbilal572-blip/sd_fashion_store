@@ -1,91 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SD Fashion Store</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SD Fashion Store | Fashion, Beauty & Accessories</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
-header{background:#111;color:white;text-align:center;padding:25px 12px}
-header h1{letter-spacing:3px;margin:5px}
-header p{color:#ddd}
-nav{text-align:center;padding:15px;background:#eee}
-nav a{color:#111;text-decoration:none;margin:12px;font-weight:bold}
-.hero{text-align:center;padding:55px 15px;background:#f4eeee}
-.hero h2{font-size:30px}
-.hero p{color:#666}
-.products{padding:25px 15px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.card{border:1px solid #eee;padding:10px;border-radius:10px}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
-.card h3{font-size:16px}
-.price{font-weight:bold}
-button{background:#111;color:white;border:0;padding:12px 15px;border-radius:5px;width:100%;cursor:pointer}
-footer{background:#111;color:white;text-align:center;padding:25px;margin-top:30px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+:root{--black:#090909;--ink:#171717;--muted:#777;--line:#e9e9e9;--paper:#fff;--soft:#f6f6f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:#090909;color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:1px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1180px;margin:auto;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;letter-spacing:2px;font-size:22px}.logo small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:5px}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:13px;color:#222;text-decoration:none}
+.navbtn{border:1px solid #111;background:#111;color:#fff;padding:11px 15px;border-radius:2px}
+.hero{background:#101010;color:white;padding:76px 20px;text-align:center}
+.hero .eyebrow{letter-spacing:4px;font-size:11px;color:#c8c8c8}.hero h1{font-size:clamp(34px,6vw,62px);letter-spacing:2px;margin:18px 0 12px}.hero p{color:#ccc;line-height:1.7;margin:0 auto 25px;max-width:550px}
+.btn{display:inline-block;padding:13px 21px;border:1px solid #111;background:#111;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:2px}
+.btn.light{background:white;color:#111;border-color:white}.btn.line{background:white;color:#111}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 20px}.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:25px;letter-spacing:1px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{padding:9px 14px;border:1px solid #ddd;background:white;font-size:12px}.filter.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:white}.photo{height:255px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.noimg{color:#999;font-size:12px}
+.info{padding:15px}.category{font-size:10px;letter-spacing:1.5px;color:#777;text-transform:uppercase}.info h3{font-size:16px;margin:8px 0}.price{font-size:17px;font-weight:800;margin:10px 0 14px}
+.actions{display:flex;gap:8px}.actions button{flex:1;padding:11px 8px;font-size:12px}
+.primary{background:#111;color:white;border:1px solid #111}.secondary{background:white;color:#111;border:1px solid #bbb}
+.promise{background:#f7f7f7;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:42px}.promise div{background:#f7f7f7;text-align:center;padding:22px 10px}.promise b{font-size:13px}.promise p{font-size:12px;color:#777;margin-bottom:0}
+.panel{border:1px solid var(--line);padding:22px;margin-top:25px}.panel h2{margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:block;font-size:12px;font-weight:700}.field input,.field textarea,.field select{width:100%;margin-top:7px;padding:12px;border:1px solid #ccc;border-radius:2px;background:#fff}.field.full{grid-column:1/-1}.field textarea{min-height:75px}
+.note{font-size:12px;color:#777;line-height:1.6}.wide{width:100%;margin-top:12px;padding:14px}
+footer{background:#090909;color:#fff;padding:38px 20px;text-align:center}footer p{font-size:12px;color:#aaa;line-height:1.7}
+.adminlink{display:inline-block;margin-top:12px;color:#aaa;font-size:11px}
+#adminPanel{display:none;background:#f7f7f7;border:1px solid #ddd;padding:20px;margin-top:25px}
+.adminrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hidden{display:none!important}
+@media(max-width:650px){.head{align-items:flex-start;flex-wrap:wrap}nav{width:100%;justify-content:space-between;gap:8px}.hero{padding:58px 18px}.promise{grid-template-columns:1fr}.fieldgrid,.adminrow{grid-template-columns:1fr}.photo{height:220px}}
 </style>
 </head>
 <body>
+<div class="top">COMPLIMENTARY DELIVERY • 4-DAY RETURN POLICY</div>
+<header><div class="head">
+ <div class="logo">SD FASHION STORE<small>FASHION · BEAUTY · ACCESSORIES</small></div>
+ <nav><a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#policy">RETURNS</a><a href="#checkout">CHECKOUT</a><button class="navbtn" onclick="document.querySelector('#cart').scrollIntoView()">CART (<span id="count">0</span>)</button></nav>
+</div></header>
+<section class="hero" id="home"><div class="eyebrow">YOUR STYLE, YOUR CHOICE</div><h1>THE EVERYDAY EDIT</h1><p>Discover fashion, beauty and accessories selected for your everyday style.</p><a class="btn light" href="#shop">SHOP COLLECTION</a></section>
 
-<header>
-<h1>SD FASHION STORE</h1>
-<p>Style • Quality • Affordability</p>
-</header>
+<main class="wrap">
+ <section id="shop">
+  <div class="sectiontop"><div><h2>SHOP THE COLLECTION</h2><div class="sub">Browse our latest finds.</div></div><div class="sub">Free delivery across Pakistan*</div></div>
+  <div class="filters" id="filters"></div><div class="grid" id="products"></div>
+ </section>
+ <div class="promise"><div><b>FREE DELIVERY</b><p>Delivery charges are covered by the store*</p></div><div><b>4-DAY RETURNS</b><p>Eligible items can be returned within 4 days of delivery.</p></div><div><b>SECURE ORDER CONFIRMATION</b><p>We confirm every order with you on WhatsApp.</p></div></div>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#contact">Contact</a>
-</nav>
+ <section class="panel" id="cart"><h2>YOUR CART</h2><div id="cartitems" class="note">Your cart is empty.</div><div class="row"><b>Subtotal</b><b id="subtotal">Rs 0</b></div><div class="note">Delivery: Free. Final availability and order details will be confirmed by our team.</div></section>
 
-<section class="hero" id="home">
-<h2>Welcome to SD Fashion Store</h2>
-<p>Discover Your Style With Us</p>
-</section>
+ <section class="panel" id="checkout"><h2>CHECKOUT</h2><p class="note">Enter your delivery details. Submitting sends your order to SD Fashion Store on WhatsApp for confirmation; it does not automatically charge you.</p>
+  <div class="fieldgrid">
+   <label class="field">Full name<input id="custname" autocomplete="name" placeholder="Your full name"></label>
+   <label class="field">Mobile number<input id="custphone" autocomplete="tel" placeholder="03XXXXXXXXX"></label>
+   <label class="field full">Complete delivery address<textarea id="custaddress" autocomplete="street-address" placeholder="House, street, area and city"></textarea></label>
+   <label class="field full">Payment method<select id="pay"><option>Cash on Delivery</option><option>Bank transfer (details confirmed on WhatsApp)</option><option>JazzCash (details confirmed on WhatsApp)</option><option>Easypaisa (details confirmed on WhatsApp)</option></select></label>
+  </div>
+  <button class="primary wide" onclick="placeOrder()">PLACE ORDER VIA WHATSAPP</button>
+  <button class="secondary wide" onclick="sendCart()">SEND CART TO WHATSAPP</button>
+ </section>
+ <section class="panel" id="policy"><h2>4-DAY RETURN POLICY</h2><p class="note">Please contact us within 4 days of receiving your parcel to request a return. Items must be unused and in their original packaging, with proof of purchase. Some products may not be returnable for hygiene or safety reasons. Contact us on WhatsApp first so we can confirm eligibility and return instructions.</p></section>
+ <section class="panel"><h2>PAYMENT OPTIONS</h2><p class="note">Cash on Delivery, bank transfer, JazzCash and Easypaisa are available subject to confirmation. For digital payments, request verified payment details directly from SD Fashion Store on WhatsApp. Never send payment to an unverified number.</p></section>
 
-<section class="products" id="products">
-<h2>Our Products</h2>
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500" alt="Fashion">
-<h3>Fashion Collection</h3>
-<p class="price">Check Price</p>
-<button onclick="order('Fashion Collection')">Order Now</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500" alt="Clothing">
-<h3>Latest Collection</h3>
-<p class="price">Check Price</p>
-<button onclick="order('Latest Collection')">Order Now</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Style">
-<h3>New Arrivals</h3>
-<p class="price">Check Price</p>
-<button onclick="order('New Arrivals')">Order Now</button>
-</div>
-
-</div>
-</section>
-
-<footer id="contact">
-<h2>SD FASHION STORE</h2>
-<p>Thank you for visiting!</p>
-<p>Contact us on WhatsApp to order.</p>
-</footer>
+ <section id="adminPanel">
+  <h2>LOCAL PRODUCT MANAGER</h2><p class="note">This simple manager saves products only in this browser on this device. It is not a secure shared admin panel and changes will not automatically appear for other visitors. To publish shared catalogue changes, update the GitHub website files.</p>
+  <div class="adminrow">
+   <label class="field">Product name<input id="pname" placeholder="Product name"></label>
+   <label class="field">Price in PKR<input id="pprice" type="number" min="1" placeholder="1200"></label>
+   <label class="field">Category<select id="pcat"><option>Fashion</option><option>Beauty</option><option>Accessories</option></select></label>
+   <label class="field">Image URL (optional)<input id="pimage" placeholder="https://..."></label>
+  </div>
+  <button class="primary wide" onclick="addProduct()">ADD PRODUCT TO THIS DEVICE</button>
+  <button class="secondary wide" onclick="resetProducts()">RESET TO ORIGINAL PRODUCTS</button>
+ </section>
+</main>
+<footer><div class="logo">SD FASHION STORE</div><p>Fashion · Beauty · Accessories<br>Pakistan · Free Delivery · 4-Day Return Policy</p><a href="#" class="adminlink" onclick="adminAccess(event)">Admin access</a></footer>
 
 <script>
-function order(product){
-let phone="92XXXXXXXXXX";
-let message="Hello SD Fashion Store! I want to order: "+product;
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+const WA="923297417816";
+const defaultProducts=[
+ {id:1,name:"Sadoer Dragon Blood Cream",category:"Beauty",price:1200,image:"images/sadoer-dragon-blood-cream.jpg",description:"Buy 1 Get 1 Free"}
+];
+let products=loadProducts(),cart=[];
+function loadProducts(){try{return JSON.parse(localStorage.getItem("sd_products"))||defaultProducts}catch(e){return defaultProducts}}
+function saveProducts(){localStorage.setItem("sd_products",JSON.stringify(products))}
+function rs(n){return "Rs "+Number(n).toLocaleString("en-PK")}
+function renderFilters(){
+ const cats=["All","Fashion","Beauty","Accessories"];
+ document.getElementById("filters").innerHTML=cats.map((c,i)=>`<button class="filter ${i===0?'active':''}" onclick="filterProducts('${c}',this)">${c}</button>`).join("");
 }
+function renderProducts(list=products){
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`:'<span class="noimg">Product image</span>'}</div><div class="info"><div class="category">${escapeHtml(p.category)}</div><h3>${escapeHtml(p.name)}</h3><div class="price">${rs(p.price)}</div><div class="actions"><button class="primary" onclick="addCart(${p.id})">ADD TO CART</button><button class="secondary" onclick="quickOrder(${p.id})">WHATSAPP</button></div></div></article>`).join(""):'<p class="note">No products in this category yet.</p>';
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function filterProducts(cat,btn){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderProducts(cat==="All"?products:products.filter(p=>p.category===cat))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let f=cart.find(x=>x.id===id);f?f.qty++:cart.push({...p,qty:1});renderCart();document.getElementById("cart").scrollIntoView({behavior:"smooth"})}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function renderCart(){document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="row"><span>${escapeHtml(x.name)} × ${x.qty}</span><span>${rs(x.price*x.qty)} <button class="secondary" onclick="removeCart(${x.id})">Remove</button></span></div>`).join(""):"Your cart is empty.";document.getElementById("subtotal").textContent=rs(cart.reduce((a,x)=>a+x.price*x.qty,0))}
+function cartText(){return cart.map(x=>`${x.name} x ${x.qty} = ${rs(x.price*x.qty)}`).join("\n")+"\nDelivery: Free\nSubtotal: "+rs(cart.reduce((a,x)=>a+x.price*x.qty,0))}
+function wa(message){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(message),"_blank")}
+function quickOrder(id){let p=products.find(x=>x.id===id);wa(`Hello SD Fashion Store, I am interested in ${p.name} (${rs(p.price)}). Please confirm availability.`)}
+function sendCart(){if(!cart.length){alert("Your cart is empty.");return}wa("Hello SD Fashion Store, my cart:\n"+cartText())}
+function placeOrder(){
+ if(!cart.length){alert("Please add a product to your cart.");return}
+ let n=document.getElementById("custname").value.trim(),ph=document.getElementById("custphone").value.trim(),ad=document.getElementById("custaddress").value.trim(),pay=document.getElementById("pay").value;
+ if(!n||!ph||!ad){alert("Please fill in your name, phone number and delivery address.");return}
+ wa("NEW WEBSITE ORDER\n"+cartText()+`\n\nCustomer: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${pay}\nPlease confirm this order.`);
+}
+function adminAccess(e){e.preventDefault();let pin=prompt("Enter local admin PIN (default: 2468)");if(pin==="2468"){document.getElementById("adminPanel").style.display="block";document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"})}else if(pin!==null)alert("Incorrect PIN.")}
+function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),category=document.getElementById("pcat").value,image=document.getElementById("pimage").value.trim();if(!name||!price||price<1){alert("Enter a product name and valid price.");return}products.push({id:Date.now(),name,price,category,image});saveProducts();renderProducts();renderFilters();alert("Product added on this device.");}
+function resetProducts(){if(confirm("Reset this device's catalogue to the original product?")){products=[...defaultProducts];saveProducts();renderProducts();renderFilters();}}
+renderFilters();renderProducts();renderCart();
 </script>
-
-</body>
-</html>
+</body></html>
